@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>研课官 · Agent 展厅</title>
+  <meta name="description" content="研课官：课程设计 Agent 的公开展示页。功能、规范、能力边界与模拟体验。本页不连接真实 API。" />
+  <meta name="robots" content="index,follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-bar">
+      <strong>研课官 SHOWCASE</strong>
+      <span class="demo-badge">展示页 · 不可真实调用</span>
+    </header>
+
+    <section class="hero" id="top">
+      <h1 class="brand">研课官</h1>
+      <p class="hero-line">把课程主题变成可上课的原创方案与 PPT 大纲。</p>
+      <p class="hero-sub">检索高赞课例 → 学习设计逻辑 → 质检确认 → 交付飞书文档。下面是模拟体验，不连接真实 Hermes / 飞书 / 模型 API。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#demo" data-start-demo>观看模拟体验</a>
+        <a class="btn btn-ghost" href="#bounds">能力边界</a>
+      </div>
+      <div class="hero-stage">
+        <div class="chalk-board">
+          <strong style="color:var(--accent-2);font-size:0.85rem;letter-spacing:0.06em;">一句话岗位</strong>
+          <p>当收到主题、年级与参考素材时，自动学习近半年高赞课例并原创课程设计，经你回复 OK 后写入飞书文档并回传链接。</p>
+          <div class="flow" aria-hidden="true">
+            <span>1 收任务</span>
+            <span>2 检索高赞</span>
+            <span>3 提取学习</span>
+            <span>4 原创框架</span>
+            <span>5 质检</span>
+            <span>6 OK→交付</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <h2 class="sec-title">模拟体验</h2>
+      <p class="sec-lead">像真实飞书私聊一样走完一课。内容为预置剧本，点「打开样例文档」可看静态输出预览。</p>
+      <div class="demo-shell">
+        <div class="chat" aria-label="研课官模拟对话">
+          <div class="chat-head">
+            <span><b>课程设计agent</b> · 私聊演示</span>
+            <span id="demoStatus">准备中</span>
+          </div>
+          <div class="chat-body" id="chatBody"></div>
+          <div class="chat-foot">
+            <input type="text" value="展示模式：输入已禁用" disabled aria-disabled="true" />
+            <button type="button" id="replayDemo">重播</button>
+          </div>
+        </div>
+        <aside class="side-panel">
+          <h3>你在看什么</h3>
+          <ol>
+            <li>用户丢入主题 / 年级 / 课时</li>
+            <li>Agent 检索并学习高赞课例</li>
+            <li>质检通过后请求确认</li>
+            <li>用户回复 <b>OK</b> 才落库</li>
+            <li>回传文档链接（本页为静态样例）</li>
+          </ol>
+          <div class="side-actions">
+            <a class="btn btn-primary" href="./demo/sample-doc.html">查看样例文档</a>
+            <button class="btn btn-ghost" type="button" data-start-demo>再看一遍</button>
+          </div>
+          <p style="margin:1rem 0 0;color:var(--muted);font-size:0.85rem;">
+            真人使用时在飞书搜索「课程设计agent」私聊触发；本页无法替你调用线上 Agent。
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <h2 class="sec-title">它能做什么</h2>
+      <p class="sec-lead">来自岗位规范的能力清单，不是营销口号。</p>
+      <div class="cap-list">
+        <article class="cap-item">
+          <div class="cap-num">01</div>
+          <div>
+            <h3>检索近半年高赞课例</h3>
+            <p>在公众号、小红书公开内容中筛选可上课设计；互动量门槛 ≥50，优先更高赞；合格过少则停手问人。</p>
+          </div>
+        </article>
+        <article class="cap-item">
+          <div class="cap-num">02</div>
+          <div>
+            <h3>学习知识点与设计底层逻辑</h3>
+            <p>提取大纲、教案、逐字稿与讲课思路；归纳环节顺序共性与贯通载体，拒绝东拼西凑的「伪通性」。</p>
+          </div>
+        </article>
+        <article class="cap-item">
+          <div class="cap-num">03</div>
+          <div>
+            <h3>原创可上课方案</h3>
+            <p>默认骨架：破冰 → 导入 → 体验 → 方法 → 升华到日常；要求痛点切入、体验与方法训练同时在场。</p>
+          </div>
+        </article>
+        <article class="cap-item">
+          <div class="cap-num">04</div>
+          <div>
+            <h3>质检门禁 + OK 才交付</h3>
+            <p>按逻辑 → 学情 → 抄袭感 → 体验/方法 → 语言可上课的顺序质检；只有明确「OK」才写入飞书并回传链接。</p>
+          </div>
+        </article>
+        <article class="cap-item">
+          <div class="cap-num">05</div>
+          <div>
+            <h3>输出结构固定</h3>
+            <p>同一文档两大部分：完整课程设计方案 + PPT 大纲；标题「主题 + 年级」；PPT 一页一个任务。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="spec">
+      <h2 class="sec-title">规范要点</h2>
+      <p class="sec-lead">陌生人看完应知道：怎么触发、交什么、怎样算过关。</p>
+      <div class="rule-grid">
+        <div class="rule-block">
+          <h3>输入</h3>
+          <ul>
+            <li>必填：课程主题</li>
+            <li>建议：学段年级、课时</li>
+            <li>可选：参考链接 / 文案 / 图片</li>
+            <li>入口：飞书私聊「课程设计agent」</li>
+          </ul>
+        </div>
+        <div class="rule-block">
+          <h3>成功标准</h3>
+          <ul>
+            <li>有体验活动，不是纯科普</li>
+            <li>环节因果贯通，无拼凑感</li>
+            <li>痛点符合年级学情</li>
+            <li>有方法训练；语言可直接上课</li>
+            <li>无明显抄袭感；收到 OK 后交付链接</li>
+          </ul>
+        </div>
+        <div class="rule-block">
+          <h3>效率对照</h3>
+          <ul>
+            <li>人工原流程：约 36 分钟 / 课</li>
+            <li>Agent 协作：约 5～15 分钟（含确认）</li>
+            <li>你的关键动作：看质检结果并回复 OK</li>
+          </ul>
+        </div>
+        <div class="rule-block">
+          <h3>触发口令</h3>
+          <ul>
+            <li>任务消息启动（含主题即可）</li>
+            <li>放行口令必须是：<b>OK</b></li>
+            <li>「默认同意」不算放行</li>
+            <li>群聊需 @ 机器人（日常以私聊为主）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="bounds">
+      <h2 class="sec-title">能力边界</h2>
+      <p class="sec-lead">先看它不做的事，比看功能列表更重要。</p>
+      <div class="rule-grid">
+        <div class="rule-block warn">
+          <h3>本期不做</h3>
+          <ul>
+            <li>不做 PPT 成片（只出大纲）</li>
+            <li>不绕过登录强行爬取公众号 / 小红书</li>
+            <li>不擅自改写你给定的年级</li>
+            <li>未收到 OK 前不写飞书终稿</li>
+          </ul>
+        </div>
+        <div class="rule-block warn">
+          <h3>需要人工介入</h3>
+          <ul>
+            <li>意图不清：说不清要解决什么</li>
+            <li>合格高赞案例过少（&lt; 5）</li>
+            <li>关键链接打不开 / 提不出字</li>
+            <li>学情痛点存疑</li>
+            <li>文档写入或回传失败</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p><strong>本页面为公开展示用途。</strong>不暴露密钥与内部数据，不连接真实 Hermes Gateway / 飞书 Bot / 模型 API；访客无法通过本页调用线上 Agent。</p>
+      <p>品牌：研课官 · Profile <code style="color:var(--paper-dim)">yankeguan</code> · 飞书 Bot 名「课程设计agent」（真实环境）。</p>
+      <p><a href="#top">回到顶部</a> · <a href="./demo/sample-doc.html">样例文档</a></p>
+    </footer>
+  </div>
+  <script src="./js/demo.js"></script>
+</body>
+</html>
